@@ -10,6 +10,7 @@ from odoo.tools import config, human_size
 
 # the PayPal.me page behind the Donate button; no button is shown while this is empty
 DONATE_URL = ""
+UPGRADER_URL = "https://github.com/sherazh14/odoo-upgrade-manager"
 
 
 class UpgradeReadiness(models.TransientModel):
@@ -42,6 +43,9 @@ class UpgradeReadiness(models.TransientModel):
         return {
             "type": "ir.actions.act_window", "name": _("Upgrade Readiness"), "res_model": self._name,
             "res_id": check.id, "view_mode": "form", "target": "current"}
+
+    def action_get_upgrader(self):
+        return {"type": "ir.actions.act_url", "url": UPGRADER_URL, "target": "new"}
 
     def action_donate(self):
         return {"type": "ir.actions.act_url", "url": DONATE_URL, "target": "new"}

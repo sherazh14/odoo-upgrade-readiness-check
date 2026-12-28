@@ -33,6 +33,11 @@ class TestUpgradeReadiness(TransactionCase):
         self.env["ir.model.fields"].create({**values, "name": "x_shoe_size"})
         self.assertEqual(self._results()[1]["Fields added by hand"].status, "warning")
 
+    def test_full_upgrader_button_opens_a_new_tab(self):
+        action = self._results()[0].action_get_upgrader()
+        self.assertEqual((action["type"], action["target"]), ("ir.actions.act_url", "new"))
+        self.assertTrue(action["url"].startswith("https://github.com/"))
+
     def test_only_admin(self):
         clerk = new_test_user(self.env, "readiness_clerk", groups="base.group_user")
         with self.assertRaises(AccessError):
