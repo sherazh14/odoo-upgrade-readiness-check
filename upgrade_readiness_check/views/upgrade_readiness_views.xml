@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_upgrade_readiness_form" model="ir.ui.view">
+        <field name="name">upgrade.readiness.form</field>
+        <field name="model">upgrade.readiness</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <header>
+                    <button name="action_check" type="object" string="Check again" class="btn-primary"/>
+                    <field name="donate_url" invisible="1"/>
+                    <button name="action_donate" type="object" string="Donate" invisible="not donate_url"/>
+                </header>
+                <sheet>
+                    <field name="blocker_count" invisible="1"/>
+                    <field name="warning_count" invisible="1"/>
+                    <h1>From Odoo 17 to Odoo 19</h1>
+                    <div class="alert alert-danger" role="status" invisible="not blocker_count">
+                        Blocks the upgrade: <field name="blocker_count" readonly="1"/>. Needs work: <field name="warning_count" readonly="1"/>.
+                    </div>
+                    <div class="alert alert-warning" role="status" invisible="blocker_count or not warning_count">
+                        Nothing blocks the upgrade. Needs work: <field name="warning_count" readonly="1"/>.
+                    </div>
+                    <div class="alert alert-success" role="status" invisible="blocker_count or warning_count">
+                        Every check passed. Rehearse the upgrade on a copy before you upgrade for real.
+                    </div>
+                    <field name="line_ids" nolabel="1">
+                        <tree create="false" delete="false" no_open="1" limit="200">
+                            <field name="name"/>
+                            <field name="status" widget="badge" decoration-success="status == 'ok'"
+                                   decoration-warning="status == 'warning'" decoration-danger="status == 'blocker'"/>
+                            <field name="detail"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_upgrade_readiness" model="ir.actions.server">
+        <field name="name">Upgrade Readiness</field>
+        <field name="model_id" ref="model_upgrade_readiness"/>
+        <field name="groups_id" eval="[(4, ref('base.group_system'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_check()</field>
+    </record>
+    <menuitem id="menu_upgrade_readiness" name="Upgrade Readiness" action="action_upgrade_readiness"
+              groups="base.group_system" sequence="500"
+              web_icon="upgrade_readiness_check,static/description/icon.png"/>
+</odoo>

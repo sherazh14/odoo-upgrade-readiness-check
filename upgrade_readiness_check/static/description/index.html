@@ -1,0 +1,38 @@
+<section class="container py-5">
+    <h1 class="text-center">Know what stands between you and Odoo 19</h1>
+    <p class="lead text-center">
+        Upgrade Readiness Check looks at your Odoo 17 Community database and lists what to fix before you upgrade.
+        One click, plain results, nothing changed.
+    </p>
+    <img class="img-fluid border rounded d-block mx-auto my-4" src="readiness_list.png"
+         alt="Upgrade Readiness screen listing each check with its status and details"/>
+</section>
+<section class="container py-4">
+    <h2>What it checks</h2>
+    <ul>
+        <li><b>Modules:</b> every custom or third-party module that needs an Odoo 19 version, with its author and version.</li>
+        <li><b>Enterprise modules:</b> Community upgrade tools do not cover them.</li>
+        <li><b>Broken or unfinished modules:</b> installed without code on the server, or waiting to be installed or removed.</li>
+        <li><b>Fields added by hand:</b> how many there are, so you remember to test them.</li>
+        <li><b>Point of Sale:</b> sessions that are still open.</li>
+        <li><b>Server:</b> Python and PostgreSQL versions, free disk space, and permission to create a test copy.</li>
+    </ul>
+</section>
+<section class="container py-4">
+    <h2>How to use it</h2>
+    <ol>
+        <li>Install the app. It works on its own and needs no settings.</li>
+        <li>Open <b>Upgrade Readiness</b> as an administrator.</li>
+        <li>Fix what is marked <b>Blocks the upgrade</b>, then what is marked <b>Needs work</b>.</li>
+        <li>Press <b>Check again</b>.</li>
+    </ol>
+</section>
+<section class="container py-4">
+    <h2>Good to know</h2>
+    <ul>
+        <li>It only reads and reports. It does not upgrade your database and does not convert module code.</li>
+        <li>It sends no data anywhere.</li>
+        <li>Only administrators can open it.</li>
+        <li>A clean result is a good start, not a guarantee. Always rehearse an upgrade on a copy first.</li>
+    </ul>
+</section>
